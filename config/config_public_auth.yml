@@ -1,0 +1,85 @@
+# Configuration complète pour l'authentification publique
+# Ce fichier importe toutes les configurations nécessaires pour l'authentification publique
+
+imports:
+    - { resource: security_public_auth.yml }
+    - { resource: routing_public_auth.yml }
+
+# Configuration des services pour l'authentification publique
+services:
+    # Service pour la gestion des tokens
+    app.public_auth.token_manager:
+        class: App\Service\PublicAuthTokenManager
+        arguments:
+            - '@doctrine.orm.entity_manager'
+            - '@logger'
+        tags:
+            - { name: 'monolog.logger', channel: 'public_auth' }
+    
+    # Service pour la validation des requêtes d'authentification
+    app.public_auth.request_validator:
+        class: App\Service\PublicAuthRequestValidator
+        arguments:
+            - '@validator'
+        tags:
+            - { name: 'monolog.logger', channel: 'public_auth' }
+    
+    # Service pour la gestion des sessions d'authentification
+    app.public_auth.session_manager:
+        class: App\Service\PublicAuthSessionManager
+        arguments:
+            - '@doctrine.orm.entity_manager'
+            - '@logger'
+        tags:
+            - { name: 'monolog.logger', channel: 'public_auth' }
+
+# Configuration des logs pour l'authentification publique
+monolog:
+    channels: ['public_auth']
+    handlers:
+        public_auth:
+            type: stream
+            path: "%kernel.logs_dir%/public_auth.log"
+            level: info
+            channels: ["public_auth"]
+        public_auth_error:
+            type: stream
+            path: "%kernel.logs_dir%/public_auth_error.log"
+            level: error
+            channels: ["public_auth"]
+
+# Configuration des caches pour l'authentification publique
+framework:
+    cache:
+        pools:
+            public_auth.cache:
+                adapter: cache.adapter.redis
+                provider: 'redis://%env(REDIS_URL)%/5'
+            public_auth.tokens:
+                adapter: cache.adapter.redis
+                provider: 'redis://%env(REDIS_URL)%/6'
+
+# Configuration des paramètres pour l'authentification publique
+parameters:
+    public_auth:
+        # Durée de vie des tokens d'accès (en secondes)
+        access_token_lifetime: 3600  # 1 heure
+        
+        # Durée de vie des tokens de rafraîchissement (en secondes)
+        refresh_token_lifetime: 2592000  # 30 jours
+        
+        # Nombre maximum de tentatives de connexion par IP
+        max_login_attempts_per_ip: 10
+        
+        # Durée de blocage après échecs (en secondes)
+        lockout_duration: 900  # 15 minutes
+        
+        # Activer la validation des mots de passe
+        password_validation_enabled: true
+        
+        # Exigences minimales pour les mots de passe
+        password_min_length: 6
+        password_require_uppercase: false
+        password_require_lowercase: false
+        password_require_numbers: false
+        password_require_special_chars: false

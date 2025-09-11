@@ -1,0 +1,143 @@
+# Configuration API OroCRM pour Application Mobile
+# Ce fichier contient la configuration pour l'API REST d'OroCRM
+
+oro_api:
+    # Activation de l'API Web
+    settings:
+        web_api:
+            value: true
+        api_doc_views:
+            value: ['rest_json_api']
+    
+    # Configuration des entités exposées via l'API
+    entities:
+        # Entités CRM principales
+        Oro\Bundle\ContactBundle\Entity\Contact:
+            fields:
+                id:
+                    description: "Identifiant unique du contact"
+                firstName:
+                    description: "Prénom"
+                lastName:
+                    description: "Nom de famille"
+                email:
+                    description: "Adresse email"
+                phone:
+                    description: "Numéro de téléphone"
+                organization:
+                    description: "Organisation associée"
+                createdAt:
+                    description: "Date de création"
+                updatedAt:
+                    description: "Date de dernière modification"
+        
+        Oro\Bundle\AccountBundle\Entity\Account:
+            fields:
+                id:
+                    description: "Identifiant unique du compte"
+                name:
+                    description: "Nom du compte"
+                website:
+                    description: "Site web"
+                phone:
+                    description: "Numéro de téléphone"
+                email:
+                    description: "Adresse email"
+                createdAt:
+                    description: "Date de création"
+                updatedAt:
+                    description: "Date de dernière modification"
+        
+        Oro\Bundle\LeadBundle\Entity\Lead:
+            fields:
+                id:
+                    description: "Identifiant unique du prospect"
+                firstName:
+                    description: "Prénom"
+                lastName:
+                    description: "Nom de famille"
+                email:
+                    description: "Adresse email"
+                phone:
+                    description: "Numéro de téléphone"
+                companyName:
+                    description: "Nom de l'entreprise"
+                status:
+                    description: "Statut du prospect"
+                createdAt:
+                    description: "Date de création"
+                updatedAt:
+                    description: "Date de dernière modification"
+        
+        Oro\Bundle\OpportunityBundle\Entity\Opportunity:
+            fields:
+                id:
+                    description: "Identifiant unique de l'opportunité"
+                name:
+                    description: "Nom de l'opportunité"
+                amount:
+                    description: "Montant"
+                currency:
+                    description: "Devise"
+                probability:
+                    description: "Probabilité de succès (%)"
+                status:
+                    description: "Statut de l'opportunité"
+                createdAt:
+                    description: "Date de création"
+                updatedAt:
+                    description: "Date de dernière modification"
+    
+    # Configuration des relations
+    relations:
+        Oro\Bundle\ContactBundle\Entity\Contact:
+            organization:
+                description: "Organisation du contact"
+            opportunities:
+                description: "Opportunités liées au contact"
+            accounts:
+                description: "Comptes liés au contact"
+        
+        Oro\Bundle\AccountBundle\Entity\Account:
+            contacts:
+                description: "Contacts du compte"
+            opportunities:
+                description: "Opportunités du compte"
+    
+    # Configuration des filtres
+    filters:
+        Oro\Bundle\ContactBundle\Entity\Contact:
+            firstName:
+                description: "Filtrer par prénom"
+            lastName:
+                description: "Filtrer par nom de famille"
+            email:
+                description: "Filtrer par email"
+            organization:
+                description: "Filtrer par organisation"
+        
+        Oro\Bundle\AccountBundle\Entity\Account:
+            name:
+                description: "Filtrer par nom du compte"
+            website:
+                description: "Filtrer par site web"
+    
+    # Configuration des tris
+    sorters:
+        Oro\Bundle\ContactBundle\Entity\Contact:
+            firstName:
+                description: "Trier par prénom"
+            lastName:
+                description: "Trier par nom de famille"
+            createdAt:
+                description: "Trier par date de création"
+            updatedAt:
+                description: "Trier par date de modification"
+        
+        Oro\Bundle\AccountBundle\Entity\Account:
+            name:
+                description: "Trier par nom du compte"
+            createdAt:
+                description: "Trier par date de création"
+            updatedAt:
+                description: "Trier par date de modification"
