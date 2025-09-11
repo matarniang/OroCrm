@@ -1,0 +1,48 @@
+# Configuration API Platform pour l'exposition des APIs publiques
+api_platform:
+    title: 'API OroCRM - Inscription Publique des Clients'
+    description: 'API publique pour l\'inscription des clients depuis l\'application mobile'
+    version: '1.0.0'
+    formats:
+        json:
+            mime_types:
+                - 'application/json'
+    patch_formats:
+        json:
+            mime_types:
+                - 'application/merge-patch+json'
+    error_formats:
+        jsonproblem:
+            mime_types:
+                - 'application/problem+json'
+    defaults:
+        stateless: true
+        cache_headers:
+            max_age: 0
+            shared_max_age: 0
+            vary: ['Content-Type', 'Authorization', 'Origin']
+    collection:
+        pagination:
+            enabled: true
+            page_parameter_name: 'page'
+            items_per_page_parameter_name: 'itemsPerPage'
+            maximum_items_per_page: 100
+    mapping:
+        paths:
+            - '%kernel.project_dir%/src/Controller'
+    swagger:
+        api_keys:
+            apiKey:
+                type: 'apiKey'
+                name: 'X-API-Key'
+                in: 'header'
+        info:
+            title: 'API OroCRM - Inscription Publique des Clients'
+            description: 'API publique pour l\'inscription des clients depuis l\'application mobile'
+            version: '1.0.0'
+            contact:
+                name: 'Support API'
+                email: 'support@orocrm.com'
+        servers:
+            - url: '%env(ORO_API_BASE_URL)%'
+              description: 'Serveur OroCRM'

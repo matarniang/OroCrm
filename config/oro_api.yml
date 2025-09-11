@@ -1,0 +1,22 @@
+# Configuration OroCRM pour l'exposition des APIs
+oro_api:
+    api_doc_views:
+        public_client_api:
+            name: 'API Inscription Publique des Clients'
+            label: 'Inscription Publique des Clients'
+            description: 'API publique pour l\'inscription des clients depuis l\'application mobile'
+            request_type: 'rest_json_api'
+            documentation:
+                title: 'API Inscription Publique des Clients'
+                description: 'Cette API permet aux clients de s\'inscrire publiquement depuis une application mobile'
+                version: '1.0.0'
+    api_doc_rest_json_api:
+        public_client_api:
+            name: 'API Inscription Publique des Clients'
+            label: 'Inscription Publique des Clients'
+            description: 'API publique pour l\'inscription des clients depuis l\'application mobile'
+            request_type: 'rest_json_api'
+            documentation:
+                title: 'API Inscription Publique des Clients'
+                description: 'Cette API permet aux clients de s\'inscrire publiquement depuis une application mobile'
+                version: '1.0.0'

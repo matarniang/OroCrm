@@ -1,0 +1,5 @@
+# Routes pour l'inscription publique des clients
+public_client_registration:
+    resource: "../src/Controller/PublicClientRegistrationController.php"
+    type: attribute
+    prefix: /api/public/client
