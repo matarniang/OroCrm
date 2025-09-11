@@ -1,0 +1,76 @@
+# Configuration CORS pour la production
+# Ce fichier contient la configuration CORS sécurisée pour l'environnement de production
+
+nelmio_cors:
+    defaults:
+        # En production, soyez très restrictif sur les origines
+        origin_regex: false
+        allow_origin: []  # Sera défini dans les paths spécifiques
+        
+        allow_methods: 
+            - 'GET'
+            - 'POST'
+            - 'PUT'
+            - 'PATCH'
+            - 'DELETE'
+            - 'OPTIONS'
+        
+        allow_headers: 
+            - 'Content-Type'
+            - 'Authorization'
+            - 'X-Requested-With'
+            - 'Accept'
+            - 'X-API-Key'
+            - 'X-Client-Version'
+        
+        expose_headers: 
+            - 'Link'
+            - 'X-Total-Count'
+            - 'X-Page-Count'
+            - 'X-Current-Page'
+        
+        max_age: 3600
+        allow_credentials: true
+    
+    paths:
+        '^/api/':
+            # REMPLACEZ ces URLs par les domaines de votre application mobile en production
+            allow_origin: 
+                - 'https://votre-app-mobile.com'
+                - 'https://app.votre-domaine.com'
+                - 'capacitor://localhost'  # Pour les apps Capacitor
+                - 'ionic://localhost'      # Pour les apps Ionic
+            allow_headers: 
+                - 'Content-Type'
+                - 'Authorization'
+                - 'X-Requested-With'
+                - 'Accept'
+                - 'X-API-Key'
+                - 'X-Client-Version'
+            allow_methods: 
+                - 'GET'
+                - 'POST'
+                - 'PUT'
+                - 'PATCH'
+                - 'DELETE'
+                - 'OPTIONS'
+            max_age: 3600
+            allow_credentials: true
+        
+        '^/oauth/':
+            # Configuration OAuth2 pour la production
+            allow_origin: 
+                - 'https://votre-app-mobile.com'
+                - 'https://app.votre-domaine.com'
+                - 'capacitor://localhost'
+                - 'ionic://localhost'
+            allow_headers: 
+                - 'Content-Type'
+                - 'Authorization'
+                - 'X-Requested-With'
+                - 'Accept'
+            allow_methods: 
+                - 'POST'
+                - 'OPTIONS'
+            max_age: 3600
+            allow_credentials: true

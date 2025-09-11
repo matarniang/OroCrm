@@ -1,0 +1,70 @@
+# Configuration complète pour l'API Mobile OroCRM
+# Ce fichier importe toutes les configurations nécessaires pour l'API mobile
+
+imports:
+    - { resource: api_config.yml }
+    - { resource: oauth2_config.yml }
+    - { resource: security_api.yml }
+    - { resource: cors_config.yml }
+
+# Configuration spécifique pour l'environnement mobile
+parameters:
+    # Configuration API Mobile
+    mobile_api:
+        enabled: true
+        version: "1.0"
+        rate_limit:
+            enabled: true
+            requests_per_minute: 100
+            burst_limit: 200
+    
+    # Configuration des notifications push (optionnel)
+    push_notifications:
+        enabled: false
+        fcm_server_key: "%env(FCM_SERVER_KEY)%"
+        apns_certificate: "%env(APNS_CERTIFICATE_PATH)%"
+
+# Configuration des services
+services:
+    # Service pour la gestion des tokens mobiles
+    app.mobile.token_manager:
+        class: App\Service\MobileTokenManager
+        arguments:
+            - '@doctrine.orm.entity_manager'
+            - '%mobile_api.rate_limit%'
+        tags:
+            - { name: 'monolog.logger', channel: 'mobile_api' }
+    
+    # Service pour la validation des requêtes mobiles
+    app.mobile.request_validator:
+        class: App\Service\MobileRequestValidator
+        arguments:
+            - '@validator'
+        tags:
+            - { name: 'monolog.logger', channel: 'mobile_api' }
+
+# Configuration des événements
+monolog:
+    channels: ['mobile_api', 'oauth2']
+    handlers:
+        mobile_api:
+            type: stream
+            path: "%kernel.logs_dir%/mobile_api.log"
+            level: info
+            channels: ["mobile_api"]
+        oauth2:
+            type: stream
+            path: "%kernel.logs_dir%/oauth2.log"
+            level: info
+            channels: ["oauth2"]
+
+# Configuration des caches pour l'API mobile
+framework:
+    cache:
+        pools:
+            mobile_api.cache:
+                adapter: cache.adapter.redis
+                provider: 'redis://%env(REDIS_URL)%/3'
+            oauth2.cache:
+                adapter: cache.adapter.redis
+                provider: 'redis://%env(REDIS_URL)%/4'

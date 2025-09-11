@@ -1,0 +1,45 @@
+# Configuration de sécurité pour l'API OroCRM
+# Ce fichier étend la configuration de sécurité pour l'API
+
+security:
+    # Configuration des firewalls pour l'API
+    firewalls:
+        # Firewall pour l'API REST
+        api:
+            pattern: ^/api/
+            stateless: true
+            oauth2: true
+            provider: oro_user_provider
+        
+        # Firewall pour l'authentification OAuth2
+        oauth2_token:
+            pattern: ^/oauth/v2/token
+            stateless: true
+            anonymous: true
+        
+        # Firewall pour la documentation API
+        api_doc:
+            pattern: ^/api/doc
+            stateless: true
+            anonymous: true
+    
+    # Configuration des access control
+    access_control:
+        # Accès à l'endpoint de token OAuth2
+        - { path: ^/oauth/v2/token, roles: IS_AUTHENTICATED_ANONYMOUSLY }
+        
+        # Accès à la documentation API
+        - { path: ^/api/doc, roles: IS_AUTHENTICATED_ANONYMOUSLY }
+        
+        # Accès aux endpoints API (nécessite authentification)
+        - { path: ^/api/, roles: ROLE_API }
+    
+    # Configuration des providers
+    providers:
+        oro_user_provider:
+            id: oro_user.provider.username_email_user_provider
+    
+    # Configuration des rôles
+    role_hierarchy:
+        ROLE_API: ROLE_USER
+        ROLE_API_USER: [ROLE_USER, ROLE_API]

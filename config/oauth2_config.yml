@@ -1,0 +1,56 @@
+# Configuration OAuth2 pour l'API OroCRM
+# Ce fichier configure l'authentification OAuth2 pour l'application mobile
+
+oro_oauth2_server:
+    # Configuration des clients OAuth2
+    clients:
+        mobile_app:
+            identifier: "mobile_app_client"
+            secret: "mobile_app_secret_key_change_in_production"
+            grants:
+                - "password"
+                - "refresh_token"
+                - "client_credentials"
+            redirect_uris: []
+            scopes:
+                - "api"
+            active: true
+            frontend: false
+            backend: true
+    
+    # Configuration des scopes
+    scopes:
+        api:
+            description: "Accès complet à l'API"
+    
+    # Configuration des tokens
+    access_tokens:
+        # Durée de vie des tokens d'accès (en secondes)
+        # 3600 = 1 heure, 86400 = 24 heures
+        lifetime: 3600
+    
+    refresh_tokens:
+        # Durée de vie des tokens de rafraîchissement (en secondes)
+        # 2592000 = 30 jours
+        lifetime: 2592000
+    
+    # Configuration de la sécurité
+    encryption_key: "%env(ORO_OAUTH_ENCRYPTION_KEY)%"
+    public_key: "%env(ORO_OAUTH_PUBLIC_KEY_PATH)%"
+    private_key: "%env(ORO_OAUTH_PRIVATE_KEY_PATH)%"
+
+# Configuration CORS pour l'application mobile
+nelmio_cors:
+    defaults:
+        origin_regex: true
+        allow_origin: ['^https?://localhost:[0-9]+', '^https?://127\.0\.0\.1:[0-9]+', '^https?://.*\.ngrok\.io']
+        allow_methods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'OPTIONS']
+        allow_headers: ['Content-Type', 'Authorization', 'X-Requested-With', 'Accept']
+        expose_headers: ['Link']
+        max_age: 3600
+    paths:
+        '^/api/':
+            allow_origin: ['*']
+            allow_headers: ['Content-Type', 'Authorization', 'X-Requested-With', 'Accept']
+            allow_methods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'OPTIONS']
+            max_age: 3600
