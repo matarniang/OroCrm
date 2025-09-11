@@ -1,5 +1,5 @@
 # Routes pour l'inscription mobile
 mobile_register:
-    resource: "@AppBundle/Controller/MobileRegisterController.php"
+    resource: "../src/Controller/MobileRegisterController.php"
     type: annotation
     prefix: /api/mobile
