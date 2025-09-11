@@ -10,3 +10,7 @@ oro_auto_routing:
 oro_expose:
     resource: .
     type:     oro_expose
+
+# Routes pour l'authentification mobile
+mobile_auth:
+    resource: routing_mobile.yml

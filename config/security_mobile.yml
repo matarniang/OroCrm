@@ -1,0 +1,31 @@
+# Configuration de sécurité pour les endpoints mobiles
+security:
+    firewalls:
+        mobile_api:
+            pattern: ^/api/mobile
+            stateless: true
+            anonymous: true
+            json_login:
+                check_path: /api/mobile/login
+                username_path: username
+                password_path: password
+                success_handler: App\Security\MobileAuthenticationSuccessHandler
+                failure_handler: App\Security\MobileAuthenticationFailureHandler
+            oauth2:
+                resource_server:
+                    token_type_hint: access_token
+                    token_extractors:
+                        - oro_oauth2_server.extractor.authorization_header_bearer
+                        - oro_oauth2_server.extractor.request_body
+                        - oro_oauth2_server.extractor.query_string
+            custom_authenticators:
+                - App\Security\MobileTokenAuthenticator
+
+    access_control:
+        # Endpoints publics pour l'inscription et la connexion
+        - { path: ^/api/mobile/register, roles: PUBLIC_ACCESS }
+        - { path: ^/api/mobile/login, roles: PUBLIC_ACCESS }
+        - { path: ^/api/mobile/refresh, roles: PUBLIC_ACCESS }
+        
+        # Endpoints protégés nécessitant une authentification
+        - { path: ^/api/mobile, roles: ROLE_USER }

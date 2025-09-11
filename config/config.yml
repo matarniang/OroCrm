@@ -1,6 +1,7 @@
 imports:
     - { resource: parameters.yml, ignore_errors: not_found }
     - { resource: security.yml }
+    - { resource: security_mobile.yml }
     - { resource: doctrine.yml }
 
 parameters:
