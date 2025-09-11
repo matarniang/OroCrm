@@ -10,3 +10,7 @@ oro_auto_routing:
 oro_expose:
     resource: .
     type:     oro_expose
+
+# Routes pour l'inscription publique des clients
+public_client_registration:
+    resource: routing_public_client.yml
