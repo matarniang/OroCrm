@@ -1,0 +1,6 @@
+security:
+    firewalls:
+        public_registration:
+            pattern: ^/api/public-registration
+            stateless: true
+            security: false

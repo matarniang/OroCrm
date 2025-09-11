@@ -1,0 +1,9 @@
+services:
+    _defaults:
+        autowire: true
+        autoconfigure: true
+        public: false
+
+    App\PublicApiBundle\Controller\:
+        resource: '../../src/App/PublicApiBundle/Controller'
+        tags: ['controller.service_arguments']

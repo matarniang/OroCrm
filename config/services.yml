@@ -1,0 +1,8 @@
+imports:
+    - { resource: services_public_api.yml }
+
+services:
+    _defaults:
+        autowire: true
+        autoconfigure: true
+        public: false
