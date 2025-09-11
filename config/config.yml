@@ -2,6 +2,8 @@ imports:
     - { resource: parameters.yml, ignore_errors: not_found }
     - { resource: security.yml }
     - { resource: doctrine.yml }
+    - { resource: api_platform.yml }
+    - { resource: oro_api.yml }
 
 parameters:
     # Some parameter values are not set from environment variables because Symfony service container build
@@ -49,6 +51,7 @@ parameters:
     env(ORO_OAUTH_PRIVATE_KEY_PATH): '%kernel.project_dir%/var/oauth_private.key'
     env(ORO_LOG_PATH): "%kernel.logs_dir%/%kernel.environment%.log"
     env(ORO_LOG_STACKTRACE_LEVEL): 'error'
+    env(ORO_API_BASE_URL): 'http://localhost'
 
 framework:
     #esi:             ~
