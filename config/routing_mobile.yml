@@ -1,5 +1,0 @@
-# Routes pour l'authentification mobile
-mobile_auth:
-    resource: "@AppBundle/Controller/MobileAuthController.php"
-    type: annotation
-    prefix: /api/mobile
