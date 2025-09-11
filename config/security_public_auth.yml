@@ -1,0 +1,40 @@
+# Configuration de sécurité pour les endpoints d'authentification publique
+# Ce fichier configure l'accès public aux endpoints d'authentification
+
+security:
+    # Configuration des firewalls pour l'authentification publique
+    firewalls:
+        # Firewall pour l'authentification publique
+        public_auth:
+            pattern: ^/api/public/auth
+            stateless: true
+            anonymous: true
+            # Pas d'authentification requise pour ces endpoints
+        
+        # Firewall pour l'API protégée (après authentification)
+        api_protected:
+            pattern: ^/api/
+            stateless: true
+            custom_authenticators:
+                - App\Security\TokenAuthenticator
+            entry_point: App\Security\TokenAuthenticator
+    
+    # Configuration des access control
+    access_control:
+        # Accès public aux endpoints d'authentification
+        - { path: ^/api/public/auth/login, roles: IS_AUTHENTICATED_ANONYMOUSLY }
+        - { path: ^/api/public/auth/refresh, roles: IS_AUTHENTICATED_ANONYMOUSLY }
+        - { path: ^/api/public/auth/verify, roles: IS_AUTHENTICATED_ANONYMOUSLY }
+        
+        # Accès protégé aux autres endpoints API
+        - { path: ^/api/, roles: ROLE_API_USER }
+    
+    # Configuration des providers
+    providers:
+        oro_user_provider:
+            id: oro_user.provider.username_email_user_provider
+    
+    # Configuration des rôles
+    role_hierarchy:
+        ROLE_API: ROLE_USER
+        ROLE_API_USER: [ROLE_USER, ROLE_API]
