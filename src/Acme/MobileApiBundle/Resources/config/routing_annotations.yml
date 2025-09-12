@@ -1,0 +1,4 @@
+# Configuration pour le support des annotations de routing
+sensio_framework_extra:
+    router:
+        annotations: true

@@ -10,3 +10,6 @@ oro_auto_routing:
 oro_expose:
     resource: .
     type:     oro_expose
+
+acme_mobile_api:
+    resource: "@AcmeMobileApiBundle/Resources/config/routing.yml"

@@ -1,0 +1,17 @@
+services:
+    _defaults:
+        autowire: true
+        autoconfigure: true
+        public: false
+
+    Acme\MobileApiBundle\:
+        resource: '../../*'
+        exclude: '../../{DependencyInjection,Entity,Migrations,Tests}'
+
+    # Configuration spécifique pour le contrôleur d'inscription
+    Acme\MobileApiBundle\Controller\Api\UserRegistrationController:
+        arguments:
+            $entityManager: '@doctrine.orm.entity_manager'
+            $userManager: '@oro_user.manager'
+            $passwordEncoder: '@oro_security.encoder.password'
+            $validator: '@validator'
