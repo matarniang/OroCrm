@@ -3,36 +3,19 @@
 namespace Acme\MobileApiBundle\Tests\Controller\Api;
 
 use Acme\MobileApiBundle\Controller\Api\UserRegistrationController;
-use Oro\Bundle\UserBundle\Entity\User;
-use Oro\Bundle\UserBundle\Entity\UserManager;
-use Oro\Bundle\SecurityBundle\Encoder\MessageDigestPasswordEncoder;
-use Doctrine\ORM\EntityManagerInterface;
+use Acme\MobileApiBundle\Service\UserRegistrationService;
 use Symfony\Component\HttpFoundation\Request;
-use Symfony\Component\Validator\Validator\ValidatorInterface;
-use Symfony\Component\Validator\ConstraintViolationList;
 use PHPUnit\Framework\TestCase;
 
 class UserRegistrationControllerTest extends TestCase
 {
     private UserRegistrationController $controller;
-    private EntityManagerInterface $entityManager;
-    private UserManager $userManager;
-    private MessageDigestPasswordEncoder $passwordEncoder;
-    private ValidatorInterface $validator;
+    private UserRegistrationService $userRegistrationService;
 
     protected function setUp(): void
     {
-        $this->entityManager = $this->createMock(EntityManagerInterface::class);
-        $this->userManager = $this->createMock(UserManager::class);
-        $this->passwordEncoder = $this->createMock(MessageDigestPasswordEncoder::class);
-        $this->validator = $this->createMock(ValidatorInterface::class);
-
-        $this->controller = new UserRegistrationController(
-            $this->entityManager,
-            $this->userManager,
-            $this->passwordEncoder,
-            $this->validator
-        );
+        $this->userRegistrationService = $this->createMock(UserRegistrationService::class);
+        $this->controller = new UserRegistrationController($this->userRegistrationService);
     }
 
     public function testRegisterWithValidData(): void
@@ -46,23 +29,23 @@ class UserRegistrationControllerTest extends TestCase
 
         $request = new Request([], [], [], [], [], [], json_encode($requestData));
 
-        $this->userManager->expects($this->once())
-            ->method('findUserByEmail')
-            ->with('test@example.com')
-            ->willReturn(null);
+        $expectedResult = [
+            'success' => true,
+            'message' => 'User registered successfully',
+            'data' => [
+                'id' => 123,
+                'email' => 'test@example.com',
+                'firstName' => 'John',
+                'lastName' => 'Doe',
+                'enabled' => true
+            ],
+            'status_code' => 201
+        ];
 
-        $this->passwordEncoder->expects($this->once())
-            ->method('encodePassword')
-            ->willReturn('encoded_password');
-
-        $this->validator->expects($this->once())
-            ->method('validate')
-            ->willReturn(new ConstraintViolationList());
-
-        $this->entityManager->expects($this->once())
-            ->method('persist');
-        $this->entityManager->expects($this->once())
-            ->method('flush');
+        $this->userRegistrationService->expects($this->once())
+            ->method('registerUser')
+            ->with($requestData)
+            ->willReturn($expectedResult);
 
         $response = $this->controller->register($request);
 
@@ -83,11 +66,16 @@ class UserRegistrationControllerTest extends TestCase
 
         $request = new Request([], [], [], [], [], [], json_encode($requestData));
 
-        $existingUser = new User();
-        $this->userManager->expects($this->once())
-            ->method('findUserByEmail')
-            ->with('existing@example.com')
-            ->willReturn($existingUser);
+        $expectedResult = [
+            'success' => false,
+            'message' => 'Email already exists',
+            'status_code' => 409
+        ];
+
+        $this->userRegistrationService->expects($this->once())
+            ->method('registerUser')
+            ->with($requestData)
+            ->willReturn($expectedResult);
 
         $response = $this->controller->register($request);
 
@@ -108,6 +96,17 @@ class UserRegistrationControllerTest extends TestCase
 
         $request = new Request([], [], [], [], [], [], json_encode($requestData));
 
+        $expectedResult = [
+            'success' => false,
+            'message' => 'Invalid email format',
+            'status_code' => 400
+        ];
+
+        $this->userRegistrationService->expects($this->once())
+            ->method('registerUser')
+            ->with($requestData)
+            ->willReturn($expectedResult);
+
         $response = $this->controller->register($request);
 
         $this->assertEquals(400, $response->getStatusCode());
@@ -126,6 +125,17 @@ class UserRegistrationControllerTest extends TestCase
         ];
 
         $request = new Request([], [], [], [], [], [], json_encode($requestData));
+
+        $expectedResult = [
+            'success' => false,
+            'message' => 'Password must be at least 6 characters long',
+            'status_code' => 400
+        ];
+
+        $this->userRegistrationService->expects($this->once())
+            ->method('registerUser')
+            ->with($requestData)
+            ->willReturn($expectedResult);
 
         $response = $this->controller->register($request);
 

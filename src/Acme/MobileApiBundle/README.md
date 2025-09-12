@@ -2,6 +2,13 @@
 
 Ce bundle fournit des endpoints REST API pour l'application mobile utilisant OroPlatform comme backend.
 
+## Architecture
+
+Le bundle utilise une architecture en couches :
+- **Controller** : `UserRegistrationController` - Gère les requêtes HTTP
+- **Service** : `UserRegistrationService` - Contient la logique métier d'inscription
+- **Configuration** : Services configurés avec injection de dépendances
+
 ## Endpoint d'inscription
 
 ### POST /api/register
