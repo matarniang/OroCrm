@@ -1,0 +1,4 @@
+oro_customer:
+    frontend_api:
+        non_authenticated_visitors_api_resources:
+            - Acme\Bundle\DemoBundle\Api\Model\Account

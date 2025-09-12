@@ -1,0 +1,11 @@
+services:
+    acme.api.register_account_processor:
+        class: Acme\Bundle\DemoBundle\Api\Processor\RegisterAccountProcessor
+        arguments:
+            - '@security.user_password_hasher'
+            - '@doctrine.orm.entity_manager'
+            - '@oro_customer.manager.customer_user'
+            - '@oro_customer.manager.customer'
+            - '@logger'
+        tags:
+            - { name: oro.api.processor, action: create, group: save_data, class: Acme\Bundle\DemoBundle\Api\Model\Account }

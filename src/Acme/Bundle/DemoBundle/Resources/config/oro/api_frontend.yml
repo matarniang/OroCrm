@@ -1,0 +1,66 @@
+api:
+    entity_aliases:
+        Acme\Bundle\DemoBundle\Api\Model\Account:
+            alias: registeraccount
+            plural_alias: registeraccounts
+    
+    entities:
+        Acme\Bundle\DemoBundle\Api\Model\Account:
+            fields:
+                firstName:
+                    data_type: string
+                    description: "Prénom de l'utilisateur"
+                    form_options:
+                        constraints:
+                            - NotBlank: ~
+                            - Length:
+                                min: 2
+                                max: 50
+                lastName:
+                    data_type: string
+                    description: "Nom de famille de l'utilisateur"
+                    form_options:
+                        constraints:
+                            - NotBlank: ~
+                            - Length:
+                                min: 2
+                                max: 50
+                email:
+                    data_type: string
+                    description: "Adresse email de l'utilisateur"
+                    form_options:
+                        constraints:
+                            - NotBlank: ~
+                            - Email: ~
+                password:
+                    data_type: string
+                    description: "Mot de passe de l'utilisateur"
+                    form_options:
+                        constraints:
+                            - NotBlank: ~
+                            - Length:
+                                min: 8
+                                max: 128
+                phone:
+                    data_type: string
+                    description: "Numéro de téléphone (optionnel)"
+                    form_options:
+                        constraints:
+                            - Length:
+                                max: 20
+                company:
+                    data_type: string
+                    description: "Nom de l'entreprise (optionnel)"
+                    form_options:
+                        constraints:
+                            - Length:
+                                max: 100
+            
+            actions:
+                create:
+                    description: "Enregistrer un nouveau compte utilisateur"
+                    acl_resource: null  # Pas de restriction ACL pour l'accès public
+                get: false
+                update: false
+                delete: false
+                get_list: false
