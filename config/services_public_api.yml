@@ -4,6 +4,14 @@ services:
         autoconfigure: true
         public: false
 
+    # Alias pour UserManager
+    Oro\Bundle\UserBundle\Entity\UserManager:
+        alias: oro_user.manager
+    
+    # Alias pour EntityManagerInterface
+    Doctrine\ORM\EntityManagerInterface:
+        alias: doctrine.orm.entity_manager
+
     App\PublicApiBundle\Controller\:
         resource: '../src/App/PublicApiBundle/Controller'
         tags: ['controller.service_arguments']
