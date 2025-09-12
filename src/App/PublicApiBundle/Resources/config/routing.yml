@@ -1,4 +1,4 @@
 app_public_api:
     resource: "@PublicApiBundle/Controller/"
     type: annotation
-    prefix: /api
+    prefix: /public-api

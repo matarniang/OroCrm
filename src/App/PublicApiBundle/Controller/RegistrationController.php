@@ -29,7 +29,7 @@ class RegistrationController extends AbstractController
     }
 
     /**
-     * @Route("/api/public-registration/register", name="app_public_registration_register", methods={"POST"})
+     * @Route("/public-api/registration/register", name="app_public_registration_register", methods={"POST"})
      */
     public function register(Request $request): JsonResponse
     {
