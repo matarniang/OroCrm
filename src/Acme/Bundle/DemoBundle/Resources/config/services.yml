@@ -9,3 +9,13 @@ services:
             - '@logger'
         tags:
             - { name: oro.api.processor, action: create, group: save_data, class: Acme\Bundle\DemoBundle\Api\Model\Account }
+
+    acme.api.register_user_processor:
+        class: Acme\Bundle\DemoBundle\Api\Processor\RegisterUserProcessor
+        arguments:
+            - '@security.user_password_hasher'
+            - '@doctrine.orm.entity_manager'
+            - '@oro_user.manager'
+            - '@logger'
+        tags:
+            - { name: oro.api.processor, action: create, group: save_data, class: Acme\Bundle\DemoBundle\Api\Model\User }

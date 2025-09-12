@@ -1,0 +1,89 @@
+api:
+    entity_aliases:
+        Acme\Bundle\DemoBundle\Api\Model\User:
+            alias: registeruser
+            plural_alias: registerusers
+    
+    entities:
+        Acme\Bundle\DemoBundle\Api\Model\User:
+            fields:
+                username:
+                    data_type: string
+                    description: "Nom d'utilisateur unique"
+                    form_options:
+                        constraints:
+                            - NotBlank: ~
+                            - Length:
+                                min: 3
+                                max: 50
+                            - Regex:
+                                pattern: '/^[a-zA-Z0-9_]+$/'
+                                message: "Le nom d'utilisateur ne peut contenir que des lettres, chiffres et underscores"
+                email:
+                    data_type: string
+                    description: "Adresse email de l'utilisateur"
+                    form_options:
+                        constraints:
+                            - NotBlank: ~
+                            - Email: ~
+                firstName:
+                    data_type: string
+                    description: "Prénom de l'utilisateur"
+                    form_options:
+                        constraints:
+                            - NotBlank: ~
+                            - Length:
+                                min: 2
+                                max: 50
+                lastName:
+                    data_type: string
+                    description: "Nom de famille de l'utilisateur"
+                    form_options:
+                        constraints:
+                            - NotBlank: ~
+                            - Length:
+                                min: 2
+                                max: 50
+                password:
+                    data_type: string
+                    description: "Mot de passe de l'utilisateur"
+                    form_options:
+                        constraints:
+                            - NotBlank: ~
+                            - Length:
+                                min: 8
+                                max: 128
+                phone:
+                    data_type: string
+                    description: "Numéro de téléphone (optionnel)"
+                    form_options:
+                        constraints:
+                            - Length:
+                                max: 20
+                jobTitle:
+                    data_type: string
+                    description: "Titre du poste (optionnel)"
+                    form_options:
+                        constraints:
+                            - Length:
+                                max: 100
+                department:
+                    data_type: string
+                    description: "Département (optionnel)"
+                    form_options:
+                        constraints:
+                            - Length:
+                                max: 100
+                enabled:
+                    data_type: boolean
+                    description: "Statut d'activation de l'utilisateur"
+                    default: true
+            
+            actions:
+                create:
+                    description: "Enregistrer un nouvel utilisateur système"
+                    acl_resource: null  # Pas de restriction ACL pour l'accès public
+                get: false
+                update: false
+                delete: false
+                get_list: false
