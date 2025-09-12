@@ -10,3 +10,6 @@ oro_auto_routing:
 oro_expose:
     resource: .
     type:     oro_expose
+
+app_public_api:
+    resource: "@PublicApiBundle/Resources/config/routing.yml"
