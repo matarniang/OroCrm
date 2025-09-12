@@ -1,0 +1,18 @@
+acme_frontend_api_register_account:
+    path: '%oro_api.rest.prefix%registeraccount'
+    controller: Oro\Bundle\FrontendBundle\Controller\FrontendRestApiController::itemWithoutIdAction
+    defaults:
+        entity: registeraccount
+    methods: [POST]
+    options:
+        group: frontend_rest_api
+        frontend: true
+
+acme_api_register_user:
+    path: '%oro_api.rest.prefix%registeruser'
+    controller: Oro\Bundle\ApiBundle\Controller\RestApiController::itemWithoutIdAction
+    defaults:
+        entity: registeruser
+    methods: [POST]
+    options:
+        group: rest_api
