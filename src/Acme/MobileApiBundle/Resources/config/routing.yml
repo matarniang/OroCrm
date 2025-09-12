@@ -1,0 +1,4 @@
+acme_mobile_api:
+    resource: "@AcmeMobileApiBundle/Controller/"
+    type:     annotation
+    prefix:   /api

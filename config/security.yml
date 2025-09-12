@@ -1,0 +1,63 @@
+security:
+    providers:
+        oro_user_provider:
+            id: oro_user.provider
+
+    firewalls:
+        dev:
+            pattern: ^/(_(profiler|wdt)|css|images|js)/
+            security: false
+
+        # Configuration pour l'API mobile - endpoint public
+        mobile_api:
+            pattern: ^/api/register
+            security: false
+
+        # Configuration par défaut d'OroPlatform
+        main:
+            pattern: ^/
+            provider: oro_user_provider
+            anonymous: true
+            form_login:
+                login_path: oro_user_security_login
+                check_path: oro_user_security_check
+                csrf_token_generator: security.csrf.token_manager
+            logout:
+                path: oro_user_security_logout
+                target: oro_default
+            remember_me:
+                secret: '%secret%'
+                lifetime: 31536000
+                path: /
+                always_remember_me: false
+            wsse:
+                realm: Secured Area
+                profile: 'UsernameToken'
+                nonce_dir: '%kernel.cache_dir%/security/nonces'
+                lifetime: 300
+            oauth:
+                resource_owners:
+                    google: "/login/check-google"
+                    facebook: "/login/check-facebook"
+                login_path: oro_user_security_login
+                use_forward: false
+                failure_path: oro_user_security_login
+                oauth_user_provider:
+                    service: oro_user.provider
+            switch_user: true
+
+    access_control:
+        # Endpoint d'inscription mobile - accessible publiquement
+        - { path: ^/api/register, roles: IS_AUTHENTICATED_ANONYMOUSLY }
+        
+        # Configuration par défaut d'OroPlatform
+        - { path: ^/admin, roles: ROLE_ADMINISTRATOR }
+        - { path: ^/user/login, roles: IS_AUTHENTICATED_ANONYMOUSLY }
+        - { path: ^/user/logout, roles: IS_AUTHENTICATED_ANONYMOUSLY }
+        - { path: ^/user/reset, roles: IS_AUTHENTICATED_ANONYMOUSLY }
+        - { path: ^/api/rest, roles: IS_AUTHENTICATED_ANONYMOUSLY }
+        - { path: ^/, roles: IS_AUTHENTICATED_ANONYMOUSLY }
+
+    role_hierarchy:
+        ROLE_ADMINISTRATOR: [ROLE_USER, ROLE_MANAGER]
+        ROLE_MANAGER: [ROLE_USER]
