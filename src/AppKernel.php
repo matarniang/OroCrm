@@ -15,6 +15,8 @@ class AppKernel extends OroKernel
     public function registerBundles(): iterable
     {
         $bundles = array(
+            // Bundles personnalisés
+            new Acme\DataCollectionBundle\AcmeDataCollectionBundle(),
         //bundles
         );
 

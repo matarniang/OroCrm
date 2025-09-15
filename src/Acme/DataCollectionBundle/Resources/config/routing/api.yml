@@ -1,0 +1,41 @@
+acme_data_collection_collect:
+    path: /collect
+    methods: [POST]
+    defaults:
+        _controller: AcmeDataCollectionBundle:Api/DataCollection:collect
+
+acme_data_collection_process:
+    path: /process/{id}
+    methods: [POST]
+    defaults:
+        _controller: AcmeDataCollectionBundle:Api/DataCollection:process
+
+acme_data_collection_process_pending:
+    path: /process-pending
+    methods: [POST]
+    defaults:
+        _controller: AcmeDataCollectionBundle:Api/DataCollection:processPending
+
+acme_data_collection_list:
+    path: /list
+    methods: [GET]
+    defaults:
+        _controller: AcmeDataCollectionBundle:Api/DataCollection:list
+
+acme_data_collection_get:
+    path: /get/{id}
+    methods: [GET]
+    defaults:
+        _controller: AcmeDataCollectionBundle:Api/DataCollection:get
+
+acme_data_collection_statistics:
+    path: /statistics
+    methods: [GET]
+    defaults:
+        _controller: AcmeDataCollectionBundle:Api/DataCollection:statistics
+
+acme_data_collection_cleanup:
+    path: /cleanup
+    methods: [POST]
+    defaults:
+        _controller: AcmeDataCollectionBundle:Api/DataCollection:cleanup
