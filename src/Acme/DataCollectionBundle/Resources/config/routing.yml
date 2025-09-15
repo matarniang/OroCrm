@@ -1,0 +1,9 @@
+acme_data_collection_api:
+    resource: "@AcmeDataCollectionBundle/Resources/config/routing/api.yml"
+    prefix: /api/data-collection
+    type: yml
+
+acme_data_collection_admin:
+    resource: "@AcmeDataCollectionBundle/Resources/config/routing/admin.yml"
+    prefix: /admin/data-collection
+    type: yml

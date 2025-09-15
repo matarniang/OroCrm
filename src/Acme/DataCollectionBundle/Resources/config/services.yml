@@ -1,0 +1,36 @@
+services:
+    acme_data_collection.service.data_collection:
+        class: Acme\DataCollectionBundle\Service\DataCollectionService
+        arguments:
+            - '@doctrine.orm.entity_manager'
+            - '@logger'
+        public: true
+
+    acme_data_collection.api.controller.data_collection:
+        class: Acme\DataCollectionBundle\Controller\Api\DataCollectionController
+        arguments:
+            - '@acme_data_collection.service.data_collection'
+        tags:
+            - { name: controller.service_arguments }
+
+    # Processeurs de données personnalisés
+    acme_data_collection.processor.csv:
+        class: Acme\DataCollectionBundle\Processor\CsvProcessor
+        arguments:
+            - '@logger'
+        tags:
+            - { name: acme_data_collection.processor, type: csv }
+
+    acme_data_collection.processor.json:
+        class: Acme\DataCollectionBundle\Processor\JsonProcessor
+        arguments:
+            - '@logger'
+        tags:
+            - { name: acme_data_collection.processor, type: json }
+
+    acme_data_collection.processor.xml:
+        class: Acme\DataCollectionBundle\Processor\XmlProcessor
+        arguments:
+            - '@logger'
+        tags:
+            - { name: acme_data_collection.processor, type: xml }
