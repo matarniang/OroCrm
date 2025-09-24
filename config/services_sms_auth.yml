@@ -1,0 +1,42 @@
+services:
+    # Configuration des services SMS/OTP
+    app.sms_auth_controller:
+        class: App\Controller\SmsAuthController
+        arguments:
+            $entityManager: '@doctrine.orm.entity_manager'
+            $tokenStorage: '@security.token_storage'
+            $passwordHasher: '@security.user_password_hasher'
+            $twilioAccountSid: '%env(TWILIO_ACCOUNT_SID)%'
+            $twilioAuthToken: '%env(TWILIO_AUTH_TOKEN)%'
+            $twilioPhoneNumber: '%env(TWILIO_PHONE_NUMBER)%'
+        public: true
+
+    # Service pour la gestion des codes OTP avec Redis
+    app.otp_storage:
+        class: App\Service\OtpStorageService
+        arguments:
+            $redis: '@snc_redis.default'
+        tags:
+            - { name: 'kernel.reset', method: 'reset' }
+
+    # Service pour la génération de tokens OAuth2
+    app.oauth2_token_generator:
+        class: App\Service\OAuth2TokenGenerator
+        arguments:
+            $entityManager: '@doctrine.orm.entity_manager'
+            $oauth2Server: '@oro_oauth2_server.server'
+            $privateKeyPath: '%env(resolve:ORO_OAUTH_PRIVATE_KEY_PATH)%'
+            $publicKeyPath: '%env(resolve:ORO_OAUTH_PUBLIC_KEY_PATH)%'
+
+    # Service pour la création automatique des entités Oro
+    app.oro_entity_creator:
+        class: App\Service\OroEntityCreator
+        arguments:
+            $entityManager: '@doctrine.orm.entity_manager'
+            $passwordHasher: '@security.user_password_hasher'
+
+parameters:
+    # Configuration Twilio (à ajouter dans votre .env)
+    env(TWILIO_ACCOUNT_SID): 'your_twilio_account_sid'
+    env(TWILIO_AUTH_TOKEN): 'your_twilio_auth_token'  
+    env(TWILIO_PHONE_NUMBER): 'your_twilio_phone_number'
